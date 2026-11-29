@@ -1,0 +1,28 @@
+Python: 3.12.15 (main, Sep 30 2026, 22:04:19) [Clang 21.0.0 (clang-2100.3.34.2)]
+Platform: macOS-26.7-arm64-arm-64bit
+
+numpy==NOT INSTALLED
+pandas==NOT INSTALLED
+scikit-learn==NOT INSTALLED
+scipy==NOT INSTALLED
+matplotlib==NOT INSTALLED
+seaborn==NOT INSTALLED
+torch==NOT INSTALLED
+torchvision==NOT INSTALLED
+torchinfo==NOT INSTALLED
+thop==NOT INSTALLED
+onnx==NOT INSTALLED
+onnxruntime==NOT INSTALLED
+mlflow==NOT INSTALLED
+memory-profiler==NOT INSTALLED
+psutil==NOT INSTALLED
+codecarbon==NOT INSTALLED
+fastapi==NOT INSTALLED
+uvicorn==NOT INSTALLED
+pytest==NOT INSTALLED
+httpx==NOT INSTALLED
+locust==NOT INSTALLED
+requests==NOT INSTALLED
+pyarrow==NOT INSTALLED
+joblib==NOT INSTALLED
+tqdm==NOT INSTALLED
