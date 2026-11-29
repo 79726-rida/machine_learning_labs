@@ -1,0 +1,9 @@
+model,tier,mem_ok,latency_ok,size_ok,fits
+LogisticRegression,Cloud,True,True,True,True
+LogisticRegression,Edge,True,True,True,True
+LogisticRegression,Mobile,True,True,True,True
+LogisticRegression,TinyML,True,True,True,True
+RandomForestClassifier,Cloud,True,True,True,True
+RandomForestClassifier,Edge,True,True,True,True
+RandomForestClassifier,Mobile,True,True,True,True
+RandomForestClassifier,TinyML,True,True,False,False
