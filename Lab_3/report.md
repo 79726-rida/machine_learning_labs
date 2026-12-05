@@ -49,8 +49,10 @@ access-pattern concepts.
   - Params with `torchinfo.summary`.
   - Latency: median of 100 runs at batch 1, median of 20 runs at batch 128,
     after a 10-iteration warm-up, on random noise input (`src/latency.py`).
-- Training (`src/train.py`): Adam, lr 1e-3, 5 epochs, `CrossEntropyLoss`,
-  batch 128; test accuracy measured once after the 5th epoch.
+- Training (`src/train.py`): `torch.manual_seed(42)`, Adam, lr 1e-3, 5 epochs,
+  `CrossEntropyLoss`, batch 128; test accuracy measured once after the 5th
+  epoch; each trained model's `state_dict` saved to
+  `results/model_<name>.pt`.
 - Plots (`src/plot_tradeoffs.py`): accuracy vs. parameters, accuracy vs.
   batch-1 latency.
 
@@ -76,9 +78,9 @@ access-pattern concepts.
 
 | model | test accuracy |
 |---|---|
-| MLP | 0.8795 |
-| CNN | 0.8974 |
-| Attention | 0.8545 |
+| MLP | 0.8808 |
+| CNN | 0.8958 |
+| Attention | 0.8553 |
 
 **Explaining the FLOP gap.** For MLP and CNN, hand-calculated and
 `thop`-measured FLOPs match exactly (0.0% gap) — both only contain
@@ -104,7 +106,7 @@ undercounts the real cost of the attention model by roughly 23×.
 ## 4. Conclusions
 
 1. **CNN is the most cost-effective architecture here.** It gets the best
-   test accuracy (89.7%) with the fewest parameters by far (20.5k — 3.5×
+   test accuracy (89.6%) with the fewest parameters by far (20.5k — 3.5×
    fewer than Attention and 11.5× fewer than MLP). This is the Ch. 4.6
    weight-sharing story directly: a convolution reuses the same small
    (3×3) filter at every spatial position, so its parameter count is

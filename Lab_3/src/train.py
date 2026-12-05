@@ -55,6 +55,7 @@ def run():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"device: {device}")
 
+    torch.manual_seed(42)
     train_loader, val_loader, test_loader = get_dataloaders()
     models = build_models()
 
@@ -69,6 +70,8 @@ def run():
         test_acc = evaluate(model, test_loader, device)
         test_accuracies.append({"model": name, "test_accuracy": test_acc})
         print(f"{name}: test_accuracy={test_acc:.4f}")
+
+        torch.save(model.state_dict(), os.path.join(RESULTS_DIR, f"model_{name}.pt"))
 
     with open(os.path.join(RESULTS_DIR, "training_curves.csv"), "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["model", "epoch", "train_loss", "val_acc"])

@@ -1,0 +1,3 @@
+forward median:  0.0240 ms
+backward median: 0.0259 ms
+backward / forward ratio: 1.08x

@@ -1,0 +1,12 @@
+W1(np.int64(19), np.int64(9)): analytic=-4.742214e-05 numerical=-4.742216e-05 rel_error=2.30e-07 PASS
+W2(np.int64(2), np.int64(5)): analytic=-4.412655e-05 numerical=-4.412655e-05 rel_error=1.35e-07 PASS
+W1(np.int64(54), np.int64(4)): analytic=3.097157e-05 numerical=3.097156e-05 rel_error=2.17e-07 PASS
+W2(np.int64(9), np.int64(11)): analytic=-6.183010e-05 numerical=-6.183010e-05 rel_error=2.63e-09 PASS
+W1(np.int64(50), np.int64(1)): analytic=5.625689e-05 numerical=5.625691e-05 rel_error=3.14e-07 PASS
+W3(np.int64(15), np.int64(5)): analytic=4.182498e-05 numerical=4.182497e-05 rel_error=2.81e-07 PASS
+W1(np.int64(53), np.int64(1)): analytic=3.877723e-05 numerical=3.877723e-05 rel_error=1.64e-07 PASS
+W1(np.int64(2), np.int64(1)): analytic=4.168519e-05 numerical=4.168519e-05 rel_error=8.47e-08 PASS
+W3(np.int64(11), np.int64(9)): analytic=3.531008e-05 numerical=3.531007e-05 rel_error=4.32e-07 PASS
+W1(np.int64(62), np.int64(9)): analytic=-2.306326e-05 numerical=-2.306324e-05 rel_error=7.55e-07 PASS
+
+10/10 passed (need >= 9)
