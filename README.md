@@ -17,6 +17,10 @@ lab_work/
   lab_2/
     src/
     results/
+  Lab_3/
+    report.md
+    src/
+    results/
   ...
 ```
 

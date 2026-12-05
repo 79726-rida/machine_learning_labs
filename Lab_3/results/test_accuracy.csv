@@ -1,0 +1,4 @@
+model,test_accuracy
+MLP,0.8795
+CNN,0.8974
+Attention,0.8545

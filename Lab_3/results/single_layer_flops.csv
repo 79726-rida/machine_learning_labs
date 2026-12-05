@@ -1,0 +1,4 @@
+layer,hand_flops
+"Linear (784->256, from MLP fc1)",401408
+"Conv2d (1->16, 3x3, 28x28, from CNN conv1)",225792
+"Attention encoder layer (seq=16, d_model=64, dim_ff=128)",1114112
