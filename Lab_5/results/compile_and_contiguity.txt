@@ -1,0 +1,18 @@
+=== Eager vs compiled/traced (SmallNet forward, batch=256) ===
+backend used for 'compiled' path: torch.jit.trace (torch.compile failed: RuntimeError('Dynamo is not supported on Python 3.12+'))
+median eager time (s)    = 4.124950e-05
+median compiled time (s) = 4.027100e-05
+speedup (eager / compiled) = 1.02x
+
+=== Tensor shape / dtype / contiguity ===
+contig_is_contiguous: True
+noncontig_is_contiguous: False
+contig_shape: (2048, 2048)
+noncontig_shape: (2048, 2048)
+contig_stride: (2048, 1)
+noncontig_stride: (1, 2048)
+dtype: torch.float32
+
+median time, sum(dim=1) on contiguous tensor     = 1.797500e-04 s
+median time, sum(dim=1) on non-contiguous tensor = 5.300625e-04 s
+non-contiguous / contiguous ratio = 2.95x

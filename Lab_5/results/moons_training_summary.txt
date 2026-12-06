@@ -1,0 +1,10 @@
+EPOCHS=60, LR=0.5, N_SAMPLES=200, N_RUNS=5
+engine final loss  = 0.364264, final train accuracy = 0.8500
+pytorch final loss = 0.364264, final train accuracy = 0.8500
+
+median training time, engine  = 4.3289 s
+median training time, pytorch = 0.0056 s
+pytorch speedup over engine    = 776.2x
+
+per-run engine times (s):  [4.4495, 4.3289, 4.2986, 4.4041, 4.2847]
+per-run pytorch times (s): [0.1032, 0.0056, 0.0055, 0.0056, 0.0055]

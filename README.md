@@ -27,6 +27,10 @@ lab_work/
     config.yaml
     src/
     results/
+  Lab_5/
+    report.md
+    src/
+    results/
   ...
 ```
 
