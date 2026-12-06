@@ -21,6 +21,12 @@ lab_work/
     report.md
     src/
     results/
+  Lab_4/
+    report.md
+    data_card.md
+    config.yaml
+    src/
+    results/
   ...
 ```
 
