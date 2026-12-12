@@ -1,0 +1,5 @@
+phase,time_s,share
+data_loading,0.0007,0.0001
+forward,2.9838,0.311
+backward,6.4628,0.6737
+optimizer_step,0.1455,0.0152

@@ -1,0 +1,20 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                             aten::convolution_backward        43.76%     123.917ms        46.28%     131.072ms       6.554ms            20  
+enumerate(DataLoader)#_SingleProcessDataLoaderIter._...        19.90%      56.366ms        23.66%      66.992ms       6.699ms            10  
+                      aten::_nnpack_spatial_convolution        14.38%      40.711ms        14.38%      40.735ms       2.037ms            20  
+                          aten::max_pool2d_with_indices         7.67%      21.729ms         7.67%      21.729ms       1.086ms            20  
+                                              aten::sum         2.25%       6.360ms         2.26%       6.403ms       2.491us          2570  
+                               aten::threshold_backward         1.51%       4.265ms         1.51%       4.265ms     213.250us            20  
+                                               aten::to         1.05%       2.972ms         1.61%       4.554ms       0.493us          9246  
+                                        aten::clamp_min         0.91%       2.568ms         0.91%       2.568ms     128.400us            20  
+                                               backward         0.90%       2.554ms        50.80%     143.868ms      14.387ms            10  
+                                       aten::max_pool2d         0.78%       2.217ms         7.68%      21.760ms       1.088ms            20  
+                 aten::max_pool2d_with_indices_backward         0.75%       2.129ms         1.39%       3.928ms     196.400us            20  
+                               Optimizer.step#Adam.step         0.64%       1.824ms         1.04%       2.950ms     295.000us            10  
+                                         aten::_to_copy         0.63%       1.782ms         0.65%       1.845ms       0.452us          4080  
+                                            aten::fill_         0.59%       1.668ms         0.59%       1.668ms       0.642us          2600  
+                                              aten::div         0.50%       1.419ms         0.99%       2.815ms       2.101us          1340  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 283.185ms
