@@ -1,0 +1,4 @@
+model,test_acc,params,size_bytes,latency_ms
+teacher_baseline,0.9177,985866,3947638,0.4793
+student_plain,0.9098,105866,426952,0.2783
+student_distilled,0.907,105866,427000,0.2704
