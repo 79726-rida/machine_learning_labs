@@ -5,3 +5,4 @@ __pycache__/
 data/
 mlruns/
 Lab_6/results/profiler_trace.json
+Lab_7/results/pruned_models/

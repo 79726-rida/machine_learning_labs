@@ -1,0 +1,13 @@
+method,sparsity_target,actual_sparsity,test_acc
+global,0,0.0,0.9177
+global,0.25,0.25,0.9276
+global,0.5,0.5,0.9279
+global,0.75,0.75,0.9277
+global,0.9,0.9,0.9241
+global,0.95,0.95,0.907
+layerwise,0,0.0,0.9177
+layerwise,0.25,0.25,0.9272
+layerwise,0.5,0.5,0.9258
+layerwise,0.75,0.75,0.9087
+layerwise,0.9,0.9,0.8349
+layerwise,0.95,0.95,0.7596
