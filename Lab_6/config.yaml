@@ -1,0 +1,24 @@
+seed: 42
+
+data:
+  dir: ../data
+  batch_size: 128
+  num_workers: 0
+
+model:
+  name: CNN
+
+training:
+  epochs: 5
+  lr: 0.001
+  optimizer: adam
+  momentum: 0.9
+  scheduler: none
+
+checkpoint:
+  dir: results/checkpoints
+  every: 1
+
+mlflow:
+  experiment_name: lab6_fashion_mnist
+  tracking_uri: file:./mlruns
