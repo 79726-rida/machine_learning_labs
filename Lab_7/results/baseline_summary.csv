@@ -1,0 +1,2 @@
+model,test_acc,params,size_bytes,latency_ms
+baseline,0.9177,985866,3947526,0.2441
