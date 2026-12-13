@@ -1,0 +1,2 @@
+max_abs_diff,tolerance,matches,onnxruntime_latency_ms
+7.05718994140625e-05,0.0001,True,0.1194
