@@ -1,0 +1,7 @@
+layer,bits,scaling,mse
+classifier.1.weight,8,per_tensor,8.844417038744723e-07
+classifier.1.weight,8,per_channel,2.0473886763738847e-07
+classifier.1.weight,4,per_tensor,0.00029109211754985154
+classifier.1.weight,4,per_channel,6.767322338419035e-05
+classifier.1.weight,2,per_tensor,0.0023796632885932922
+classifier.1.weight,2,per_channel,0.0018969631055369973
