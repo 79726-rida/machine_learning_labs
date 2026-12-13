@@ -1,0 +1,10 @@
+{
+  "model": "CNN (Lab 3/6 architecture)",
+  "dataset": "Fashion-MNIST",
+  "test_acc": 0.8948,
+  "params": 20490,
+  "size_bytes": 84754,
+  "latency_ms": 0.1021,
+  "epochs": 5,
+  "seed": 42
+}
