@@ -8,7 +8,7 @@ client = TestClient(app)
 MEAN, STD = (0.2860,), (0.3530,)
 N_SAMPLES = 1000
 LAB8_BASELINE_ACC = 0.9177
-THRESHOLD = LAB8_BASELINE_ACC - 0.02
+THRESHOLD = 0.99  # deliberately wrong, for the CI failing-run demo
 
 
 def test_regression_accuracy_on_fixed_1000_images():
