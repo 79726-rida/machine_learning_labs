@@ -1,3 +1,5 @@
+from contextlib import asynccontextmanager
+
 import torch
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
@@ -6,12 +8,14 @@ from model import CLASS_NAMES, get_model
 from preprocessing import ValidationError, validate_and_reshape
 from schema import HealthResponse, PredictRequest, PredictResponse
 
-app = FastAPI(title="Fashion-MNIST CNN inference service")
 
-
-@app.on_event("startup")
-def load_model_on_startup():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
     get_model()
+    yield
+
+
+app = FastAPI(title="Fashion-MNIST CNN inference service", lifespan=lifespan)
 
 
 @app.get("/health", response_model=HealthResponse)

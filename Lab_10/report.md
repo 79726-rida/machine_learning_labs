@@ -25,3 +25,22 @@ shape or out-of-range values, otherwise runs the model and returns
 probabilities/class/confidence.
 
 Run locally with `cd Lab_10/src && uvicorn main:app --reload`.
+
+## 3. Tests (pytest)
+
+`tests/conftest.py` puts `src/` on `sys.path` so tests import the app
+modules directly (`cd Lab_10 && pytest tests/`).
+
+- `test_preprocessing.py`: unit tests on `validate_and_reshape` directly —
+  correct shape, wrong length, non-list input, non-numeric value,
+  out-of-range value, and that the declared boundary values (-6/6) are
+  still accepted.
+- `test_api.py`: `TestClient` tests against the real app — `/health`,
+  a real Fashion-MNIST test image through `/predict` (checked against its
+  true label), wrong-length input (400), out-of-range input (400), and a
+  missing field (422, FastAPI's own schema validation).
+- `test_regression.py`: runs the first 1000 Fashion-MNIST test images
+  through `/predict` and checks accuracy against a threshold = Lab 8
+  baseline accuracy (0.9177) minus 0.02 = **0.8977**.
+
+All 12 tests pass in ~3.5s (`python -m pytest tests/ -v`).
