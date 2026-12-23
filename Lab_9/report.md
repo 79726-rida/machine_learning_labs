@@ -84,3 +84,52 @@ short of even the 2x mark), because a 28x28 single image is too small for
 a conv kernel to usefully split across multiple threads — the parallelism
 overhead and the problem both stay roughly the same size as threads
 increase, so there's nothing for extra threads to speed up.
+
+## 5. Roofline-style classification (task 5)
+
+`src/roofline.py` times `A @ B` for square matrices of size
+[128, 256, 512, 1024, 2048] (achieved FLOP/s = 2n^3/time, max threads) and
+a large element-wise add on two 50M-element float32 vectors (achieved
+bandwidth = 3*4*N/time -- read a, read b, write c). CPU peak lookup
+(`results/roofline_peaks.csv`):
+
+- **Memory bandwidth**: 68.26 GB/s, from the documented spec (LPDDR4X-4266
+  on a 128-bit bus: 4.266e9 transfers/s x 16 bytes).
+- **Compute**: Apple doesn't publish a CPU FLOP/s number. A first estimate
+  from the documented core config alone (4 performance cores x ~3.2 GHz x
+  ~32 NEON FLOPs/cycle/core, a commonly cited third-party figure) gives
+  ~410 GFLOP/s -- but every matmul measurement below *exceeds that*, because
+  on macOS `torch`'s CPU matmul goes through Accelerate's BLAS, which
+  offloads to the AMX matrix coprocessor rather than plain NEON. Revised
+  peak used: ~2000 GFLOP/s (third-party reverse-engineered AMX estimate).
+  Neither number is a vendor spec, and the mismatch between them is itself
+  the point: "look up CPU peak" doesn't have a clean answer on hardware
+  that doesn't publish it.
+
+| n | achieved GFLOP/s | % of peak | intensity (FLOPs/byte) | classification |
+|---|---|---|---|---|
+| 128 | 729 | 36% | 21.3 | memory-bound |
+| 256 | 1097 | 55% | 42.7 | compute-bound |
+| 512 | 1315 | 66% | 85.3 | compute-bound |
+| 1024 | 1176 | 59% | 170.7 | compute-bound |
+| 2048 | 906 | 45% | 341.3 | compute-bound |
+
+| workload | achieved GB/s | % of peak | intensity (FLOPs/byte) | classification |
+|---|---|---|---|---|
+| element-wise add (N=50M) | 42.8 | 63% | 0.083 | memory-bound |
+
+![Roofline: matmul achieved FLOP/s vs peak](results/roofline.png)
+
+Classification uses the standard roofline test: arithmetic intensity vs.
+the ridge point (peak_compute / peak_bandwidth = 2000/68.26 ~= **29.3
+FLOPs/byte**). Matmul's intensity is `n/6` under a naive (no-cache-reuse)
+memory-traffic estimate, so it crosses the ridge between n=128 (21.3,
+just below) and n=256 (42.7, above) -- consistent with the measured %-of-peak
+rising from 36% to 55-66% in that same range, then falling off again at
+n=1024/2048 as the matrices stop fitting in cache and real (not naive)
+memory traffic grows. The element-wise add's intensity (0.083 FLOPs/byte,
+one add per 12 bytes moved) is nearly 3 orders of magnitude below the ridge
+-- unambiguously memory-bound, which also matches why it only reaches 63%
+of the memory bandwidth peak rather than more: a single elementwise op
+still carries per-call dispatch overhead that a pure bandwidth number
+doesn't capture.

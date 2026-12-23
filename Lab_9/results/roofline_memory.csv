@@ -1,0 +1,2 @@
+N,time_s,achieved_gbps,pct_of_peak_bandwidth,arithmetic_intensity_flops_per_byte,classification
+50000000,0.014033833002031315,42.75382213206852,62.6337857194089,0.08333333333333333,memory-bound
