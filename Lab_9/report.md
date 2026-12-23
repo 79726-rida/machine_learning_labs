@@ -133,3 +133,68 @@ one add per 12 bytes moved) is nearly 3 orders of magnitude below the ridge
 of the memory bandwidth peak rather than more: a single elementwise op
 still carries per-call dispatch overhead that a pure bandwidth number
 doesn't capture.
+
+## 6. Energy and carbon estimate (task 6)
+
+`src/energy_carbon.py` wraps one training run (`BaselineCNN`, 1 epoch over
+the full 55k-image training set) and one inference run (a single pass over
+the 10k-image test set, batch 128) in CodeCarbon's `OfflineEmissionsTracker`
+(`results/emissions_training.csv`, `results/emissions_inference.csv`,
+summarized in `results/energy_carbon_summary.csv`).
+
+| run | wall time | energy | CO2eq |
+|---|---|---|---|
+| training (1 epoch) | 31.4 s | 0.070 Wh | 0.044 g |
+| inference (full test set) | 2.0 s | 0.004 Wh | 0.003 g |
+
+**Why these are estimates, not measurements**: CodeCarbon on this machine
+can't read a hardware power counter (no Intel RAPL on Apple Silicon, and
+no `sudo` for `powermetrics`), so it falls back to a fixed constant power
+draw per component (5 W CPU, 3 W RAM here, visible in the raw CSVs) instead
+of sampling actual instantaneous power. On top of that, the offline tracker
+was given a fixed country code (Poland) rather than looking up this
+machine's real location, and converts energy to CO2 using that country's
+*average* grid carbon intensity, not the actual generation mix at the time
+of the run. So both numbers are: (wall time) x (a constant, not measured,
+power draw) x (a national average, not local, carbon intensity) -- useful
+for relative comparisons (training here costs ~16x the energy of one
+inference pass, matching the ~16x wall-time ratio, since the power model is
+time-based) but not a precise real-world carbon figure.
+
+## 7. PyTorch vs. ONNX Runtime (task 7)
+
+`src/pytorch_vs_onnx.py` runs the exact single-sample protocol (warm-up 10,
+100 reps, seed 42) against the same input, once through the eager PyTorch
+model and once through ONNX Runtime loading Lab 8's `baseline.onnx`
+(`results/pytorch_vs_onnx.csv`).
+
+| runtime | p50 | p95 | mean | std |
+|---|---|---|---|---|
+| PyTorch (eager) | 0.312 ms | 0.561 ms | 0.345 ms | 0.087 ms |
+| ONNX Runtime | 0.280 ms | 0.339 ms | 0.229 ms | 0.094 ms |
+
+Mean difference (PyTorch - ONNX) = **0.116 ms**. Pooled run-to-run standard
+deviation across both runtimes = **0.091 ms**. Since 0.116 ms > 0.091 ms,
+**the difference exceeds run-to-run variation** -- ONNX Runtime is
+genuinely faster here, not just noise, and the gap also shows up in a
+tighter p95 (0.339 ms vs. 0.561 ms), suggesting ONNX Runtime's graph is
+also more consistent call-to-call, not just faster on average.
+
+## Conclusions
+
+Writing the protocol first (task 1) and reusing its warm-up/repetition/seed
+settings everywhere else made the later tasks comparable instead of each
+picking its own ad-hoc setup. The biggest lesson across tasks 3-5 is that
+this hardware doesn't behave like a textbook model: throughput vs. batch
+size is reproducibly non-monotonic rather than a clean saturating curve,
+thread scaling peaks at 4 threads and gets *worse* at 8 because the M1's
+performance/efficiency cores aren't interchangeable, and even "look up the
+CPU's peak FLOP/s" has no single right answer on hardware whose matrix
+coprocessor isn't officially documented -- the measured numbers themselves
+were what exposed that the first, NEON-only peak estimate was wrong. Task 6
+is a reminder that CodeCarbon's numbers are only as good as the power model
+behind them (a constant wattage, not a live reading, on this machine).
+Task 7 is the one case where more rigor flips the earlier Lab 8 conclusion
+("ONNX and PyTorch were about the same") into a statistically supported
+one: with full distributions instead of one timed call, ONNX Runtime's
+speed advantage here is larger than the run-to-run noise.

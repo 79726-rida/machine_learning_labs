@@ -1,0 +1,3 @@
+run,wall_time_s,emissions_kg_co2eq
+training_1_epoch,31.43689629200162,4.423556602469365e-05
+inference_full_test_set,1.9771280829991156,2.782423106528918e-06
