@@ -6,3 +6,4 @@ data/
 mlruns/
 Lab_6/results/profiler_trace.json
 Lab_7/results/pruned_models/
+Lab_10/logs/

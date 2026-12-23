@@ -1,0 +1,8 @@
+day,alert,accuracy,retrain_triggered
+1,False,0.918,False
+2,False,0.915,False
+3,True,0.912,False
+4,True,0.905,False
+5,True,0.9,True
+6,True,0.895,True
+7,False,0.89,False
