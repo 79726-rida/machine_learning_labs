@@ -58,3 +58,29 @@ clean knee here: below batch 64, per-batch-size effects on this small CPU
 chunk work across threads at different tensor sizes) dominate over the
 expected amortization trend, and only batches of 64+ reliably beat
 batch-1 throughput on this hardware.
+
+## 4. CPU thread-count scaling (task 4)
+
+`src/thread_scaling.py` sweeps `torch.set_num_threads(n)` for
+n in [1, 2, 4, 8] (this machine has 8 logical cores total, so `max` = 8,
+already in the list). Measured at both batch 1 (the protocol's workload)
+and batch 128 (added because a single image is too small to show any
+threading effect at all — documented deviation from the strict
+single-sample protocol) — `results/thread_scaling_batch1.csv`,
+`results/thread_scaling_batch128.csv`.
+
+![Thread scaling vs ideal linear speedup](results/thread_scaling.png)
+
+Neither workload gets anywhere near ideal linear speedup, and **both peak
+around 4 threads, then get worse at 8**: batch 128 goes 40.1ms (1 thread) →
+30.3ms (4 threads, 1.33x) → 33.6ms (8 threads, back down to 1.20x). This
+lines up exactly with the hardware: `hardware.txt` logs this M1 as 4
+performance + 4 efficiency cores, not 8 homogeneous cores — the 1→4 thread
+range is using performance cores and getting real (if sublinear) benefit,
+while going to 8 threads pulls in the slower efficiency cores and adds
+thread-coordination overhead, so throughput regresses instead of improving
+further. Batch 1 barely moves at any thread count (0.35ms → 0.22ms, far
+short of even the 2x mark), because a 28x28 single image is too small for
+a conv kernel to usefully split across multiple threads — the parallelism
+overhead and the problem both stay roughly the same size as threads
+increase, so there's nothing for extra threads to speed up.
