@@ -77,3 +77,20 @@ requests than it can serve concurrently: this one `uvicorn` worker handles
 model inference synchronously, so requests past the small sweet spot queue
 up and wait rather than run in parallel, no failures only because nothing
 times out.
+
+## 5. GitHub Actions CI
+
+`.github/workflows/lab10-ci.yml` runs on every push touching `Lab_10/**`:
+checkout, set up Python 3.12, `pip install -r requirements.txt`, then
+`cd Lab_10 && pytest tests/ -v`.
+
+- Passing run: commit "Add Lab 10 GitHub Actions CI workflow" —
+  [run 51315660828](https://github.com/79726-rida/machine_learning_labs/actions/runs/51315660828),
+  green, 2m19s.
+- Deliberately failing run: commit "Lower regression threshold to demo a
+  failing CI run" set `test_regression.py`'s threshold to an impossible
+  0.99 (true accuracy is ~0.9x) —
+  [run 51316196986](https://github.com/79726-rida/machine_learning_labs/actions/runs/51316196986),
+  red, fails at the `Run tests` step with the regression test's assertion
+  message. The threshold was reverted to `LAB8_BASELINE_ACC - 0.02` in the
+  next commit, which re-passes.
