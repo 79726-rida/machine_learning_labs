@@ -1,0 +1,8 @@
+platform: macOS-26.7-arm64-arm-64bit
+machine: arm64
+cpu_brand: Apple M1
+physical_cores: 8
+logical_cores: 8
+performance_cores: 4
+efficiency_cores: 4
+memory_bytes: 8589934592
