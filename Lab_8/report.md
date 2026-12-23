@@ -52,31 +52,31 @@ pick a deployment variant per target (Cloud/Edge/Mobile/TinyML).
 
 | backend | test_acc | size (MB) | latency (ms) |
 |---|---|---|---|
-| qnnpack | 0.9181 | 1.21 | 0.39 |
+| qnnpack | 0.9181 | 1.21 | 0.43 |
 
 **Task 3 - static quantization** (`results/static_quant.csv`, 500-image calibration)
 
 | backend | test_acc | size (MB) | latency (ms) |
 |---|---|---|---|
-| qnnpack | 0.9188 | 0.95 | 0.41 |
+| qnnpack | 0.9189 | 0.95 | 0.41 |
 
 **Task 4 - ONNX export/validation** (`results/onnx_validation.csv`)
 
 | max abs diff vs PyTorch | tolerance | matches | ONNX Runtime latency (ms) |
 |---|---|---|---|
-| 7.06e-5 | 1e-4 | True | 0.12 |
+| 7.06e-5 | 1e-4 | True | 0.21 |
 
 **Task 5 - variant comparison** (`results/variant_comparison.csv`, plot: `results/variant_comparison.png`)
 
 | variant | test_acc | size (MB) | latency (ms) |
 |---|---|---|---|
-| baseline | 0.9177 | 3.76 | 0.22 |
+| baseline | 0.9177 | 3.76 | 0.23 |
 | pruned | 0.9277 | 3.76 | 0.22 |
 | distilled | 0.9070 | 0.41 | 0.10 |
-| dynamic_quant | 0.9181 | 1.21 | 0.56 |
-| static_quant | 0.9188 | 0.95 | 0.41 |
-| pruned+quant | 0.9278 | 1.21 | 0.37 |
-| distilled+quant | 0.9065 | 0.12 | 0.22 |
+| dynamic_quant | 0.9181 | 1.21 | 0.38 |
+| static_quant | 0.9189 | 0.95 | 0.41 |
+| pruned+quant | 0.9278 | 1.21 | 0.38 |
+| distilled+quant | 0.9065 | 0.12 | 0.27 |
 
 (`pruned` keeps the dense, zeros-included size - Lab 7 already showed an
 explicit sparse encoding would bring it down to ~1.09 MB on disk without
@@ -140,9 +140,13 @@ between them here; size is the deciding factor.
    this tiny CPU-bound model - the per-call quantize/dequantize overhead
    can outweigh the lower-precision compute savings at this scale.
 3. ONNX Runtime reproduces the PyTorch model within the required 1e-4
-   tolerance and runs roughly 2x faster than the eager PyTorch baseline on
-   CPU, confirming that graph-level export/optimization is a meaningful,
-   separate axis of efficiency from quantization or compression.
+   tolerance, and its latency is in the same ballpark as the eager PyTorch
+   baseline on CPU (both well under 1ms, with enough run-to-run jitter at
+   that scale that neither is reliably faster here). The real payoff of
+   export at this model size is the validated numerical agreement itself
+   and the ability to run the model outside PyTorch (ONNX Runtime, mobile
+   runtimes), not a guaranteed latency win - that would need a larger model
+   or a batched workload to show up clearly.
 4. Compression techniques compose: pruning plus quantization gives the
    best accuracy of any variant tested (0.9278) at a quarter of the
    baseline's size, and distillation plus quantization gives by far the

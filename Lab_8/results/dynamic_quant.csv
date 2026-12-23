@@ -1,2 +1,2 @@
 backend,test_acc,size_bytes,latency_ms
-qnnpack,0.9181,1271794,0.3875
+qnnpack,0.9181,1271794,0.4329

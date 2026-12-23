@@ -4,7 +4,7 @@
   "test_acc": 0.8948,
   "params": 20490,
   "size_bytes": 84754,
-  "latency_ms": 0.1021,
+  "latency_ms": 0.1636,
   "epochs": 5,
   "seed": 42
 }

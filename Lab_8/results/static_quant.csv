@@ -1,2 +1,2 @@
 backend,n_calibration_images,test_acc,size_bytes,latency_ms
-qnnpack,500,0.9188,996696,0.4062
+qnnpack,500,0.9189,996696,0.4069
